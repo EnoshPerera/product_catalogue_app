@@ -17,7 +17,6 @@ class CategoryFilter extends StatelessWidget {
         return SizedBox(
           height: 40.h,
           child: ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
             scrollDirection: Axis.horizontal,
             itemCount: state.categories.length,
             separatorBuilder: (_, _) => SizedBox(width: 8.w),

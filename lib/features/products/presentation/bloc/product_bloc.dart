@@ -2,20 +2,20 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
+import '../../domain/usecases/get_products_usecase.dart';
 
 part 'product_event.dart';
 part 'product_state.dart';
 
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
-  ProductBloc(this._repository) : super(const ProductState()) {
+  ProductBloc(this._getProducts) : super(const ProductState()) {
     on<ProductsRequested>(_onProductsRequested);
     on<ProductSearchChanged>(_onSearchChanged);
     on<ProductCategoryChanged>(_onCategoryChanged);
     on<ProductFavouriteToggled>(_onFavouriteToggled);
   }
 
-  final ProductRepository _repository;
+  final GetProductsUseCase _getProducts;
 
   Future<void> _onProductsRequested(
     ProductsRequested event,
@@ -23,7 +23,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
   ) async {
     emit(state.copyWith(status: ProductStatus.loading, clearError: true));
     try {
-      final products = await _repository.getProducts();
+      final products = await _getProducts();
       emit(state.copyWith(status: ProductStatus.success, products: products));
     } on Exception {
       emit(

@@ -1,5 +1,6 @@
 import 'package:flutter_catalogue_app/features/products/domain/entities/product.dart';
 import 'package:flutter_catalogue_app/features/products/domain/repositories/product_repository.dart';
+import 'package:flutter_catalogue_app/features/products/domain/usecases/get_products_usecase.dart';
 import 'package:flutter_catalogue_app/features/products/presentation/bloc/product_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,7 +27,9 @@ void main() {
   test(
     'loads and filters products using a case-insensitive substring',
     () async {
-      final bloc = ProductBloc(_FakeProductRepository(products));
+      final bloc = ProductBloc(
+        GetProductsUseCase(_FakeProductRepository(products)),
+      );
       addTearDown(bloc.close);
 
       bloc.add(const ProductsRequested());
@@ -43,7 +46,9 @@ void main() {
   );
 
   test('toggles favourites through events', () async {
-    final bloc = ProductBloc(_FakeProductRepository(products));
+    final bloc = ProductBloc(
+      GetProductsUseCase(_FakeProductRepository(products)),
+    );
     addTearDown(bloc.close);
 
     bloc.add(const ProductFavouriteToggled(1));

@@ -12,21 +12,20 @@ class ProductGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 28.h),
-      sliver: SliverGrid.builder(
-        itemCount: products.length,
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 230.w,
-          mainAxisExtent: 282.h,
-          crossAxisSpacing: 14.w,
-          mainAxisSpacing: 14.h,
-        ),
-        itemBuilder: (context, index) => ProductCard(
-          key: ValueKey(products[index].id),
-          product: products[index],
-        ),
+    return GridView.builder(
+      padding: EdgeInsets.only(bottom: 28.h),
+      physics: const BouncingScrollPhysics(),
+      itemCount: products.length,
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 230.w,
+        mainAxisExtent: 282.h,
+        crossAxisSpacing: 14.w,
+        mainAxisSpacing: 14.h,
       ),
+      itemBuilder: (context, index) {
+        final product = products[index];
+        return ProductCard(key: ValueKey(product.id), product: product);
+      },
     );
   }
 }
@@ -59,10 +58,6 @@ class ProductCard extends StatelessWidget {
                         state.favouriteIds.contains(product.id),
                     builder: (context, isFavourite) {
                       return IconButton.filled(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: isFavourite
-                            ? 'Remove from favourites'
-                            : 'Add to favourites',
                         style: IconButton.styleFrom(
                           backgroundColor: colors.surface.withValues(
                             alpha: .90,

@@ -1,12 +1,12 @@
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
-import '../datasources/mock_product_data_source.dart';
+import '../datasources/product_remote_data_source.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
-  const ProductRepositoryImpl(this._dataSource);
+  const ProductRepositoryImpl({required this.remoteDataSource});
 
-  final MockProductDataSource _dataSource;
+  final ProductRemoteDataSource remoteDataSource;
 
   @override
-  Future<List<Product>> getProducts() => _dataSource.fetchProducts();
+  Future<List<Product>> getProducts() => remoteDataSource.getProducts();
 }
