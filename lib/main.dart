@@ -9,7 +9,7 @@ import 'features/products/data/datasources/product_remote_data_source.dart';
 import 'features/products/data/repositories/product_repository_impl.dart';
 import 'features/products/domain/usecases/get_products_usecase.dart';
 import 'features/products/presentation/bloc/product_bloc.dart';
-import 'features/products/presentation/screens/product_screen_list.dart';
+import 'main_navigation_screen.dart';
 
 void main() => runApp(CatalogueApp());
 
@@ -32,7 +32,7 @@ class CatalogueApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: ThemeMode.system,
-          home: const ProductScreenList(),
+          home: const MainNavigationScreen(),
         ),
       ),
     );
