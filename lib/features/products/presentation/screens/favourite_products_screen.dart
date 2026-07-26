@@ -83,10 +83,7 @@ class FavouriteProductsScreen extends StatelessWidget {
                     onPressed: () => context.read<ProductBloc>().add(
                       ProductFavouriteToggled(product.id),
                     ),
-                    icon: Icon(
-                      Icons.favorite_rounded,
-                      color: colors.error,
-                    ),
+                    icon: Icon(Icons.favorite_rounded, color: colors.error),
                   ),
                 ),
               );

@@ -4,9 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/config/app_config.dart';
 import 'core/network/api_client.dart';
 import 'core/theme/app_theme.dart';
 import 'features/products/data/datasources/favourite_local_data_source.dart';
+import 'features/products/data/datasources/product_data_source.dart';
+import 'features/products/data/datasources/product_mock_data_source.dart';
 import 'features/products/data/datasources/product_remote_data_source.dart';
 import 'features/products/data/repositories/product_repository_impl.dart';
 import 'features/products/domain/usecases/get_products_usecase.dart';
@@ -50,11 +53,22 @@ class CatalogueApp extends StatelessWidget {
   }
 
   ProductBloc _createProductBloc() {
-    final dataSource = ProductRemoteDataSourceImpl(ApiClient(_httpClient));
-    final repository = ProductRepositoryImpl(remoteDataSource: dataSource);
+    final dataSource = _createProductDataSource();
+    final repository = ProductRepositoryImpl(dataSource: dataSource);
     return ProductBloc(
       GetProductsUseCase(repository),
       favouriteLocalDataSource,
     );
+  }
+
+  ProductDataSource _createProductDataSource() {
+    return switch (AppConfig.productDataMode) {
+      ProductDataMode.api => ProductRemoteDataSourceImpl(
+        ApiClient(_httpClient),
+      ),
+      ProductDataMode.mock => const ProductMockDataSource(),
+      ProductDataMode.empty => const ProductMockDataSource(returnEmpty: true),
+      ProductDataMode.error => const ProductMockDataSource(simulateError: true),
+    };
   }
 }

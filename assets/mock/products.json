@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": 1001,
+      "title": "Aurora Wireless Headphones",
+      "description": "Comfortable over-ear headphones with balanced sound, soft cushions, and reliable wireless playback for everyday listening.",
+      "category": "electronics",
+      "price": 129.99,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
+    },
+    {
+      "id": 1002,
+      "title": "Canvas Everyday Backpack",
+      "description": "A practical canvas backpack with a padded laptop compartment, adjustable straps, and enough room for daily essentials.",
+      "category": "mens-bags",
+      "price": 64.50,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mens-bags/dior-diorama-women-handbag/thumbnail.webp"
+    },
+    {
+      "id": 1003,
+      "title": "Minimal Ceramic Lamp",
+      "description": "A warm bedside lamp with a smooth ceramic base and a soft fabric shade designed for calm, comfortable spaces.",
+      "category": "home-decoration",
+      "price": 48.00,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/thumbnail.webp"
+    },
+    {
+      "id": 1004,
+      "title": "Classic Analog Watch",
+      "description": "A timeless analog watch featuring a clean dial, durable strap, and versatile design suitable for everyday wear.",
+      "category": "mens-watches",
+      "price": 89.90,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp"
+    }
+  ]
+}

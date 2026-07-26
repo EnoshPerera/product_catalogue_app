@@ -4,12 +4,9 @@ import '../../../../core/constants/api_constants.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
 import '../models/product_model.dart';
+import 'product_data_source.dart';
 
-abstract interface class ProductRemoteDataSource {
-  Future<List<ProductModel>> getProducts();
-}
-
-class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
+class ProductRemoteDataSourceImpl implements ProductDataSource {
   const ProductRemoteDataSourceImpl(this._apiClient);
 
   final ApiClient _apiClient;
