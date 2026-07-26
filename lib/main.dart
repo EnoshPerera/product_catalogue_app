@@ -2,21 +2,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/network/api_client.dart';
 import 'core/theme/app_theme.dart';
+import 'features/products/data/datasources/favourite_local_data_source.dart';
 import 'features/products/data/datasources/product_remote_data_source.dart';
 import 'features/products/data/repositories/product_repository_impl.dart';
 import 'features/products/domain/usecases/get_products_usecase.dart';
 import 'features/products/presentation/bloc/product_bloc.dart';
 import 'main_navigation_screen.dart';
 
-void main() => runApp(CatalogueApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final preferences = await SharedPreferences.getInstance();
+  runApp(
+    CatalogueApp(
+      favouriteLocalDataSource: FavouriteLocalDataSourceImpl(preferences),
+    ),
+  );
+}
 
 class CatalogueApp extends StatelessWidget {
-  CatalogueApp({super.key});
+  CatalogueApp({required this.favouriteLocalDataSource, super.key});
 
   final http.Client _httpClient = http.Client();
+  final FavouriteLocalDataSource favouriteLocalDataSource;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +52,9 @@ class CatalogueApp extends StatelessWidget {
   ProductBloc _createProductBloc() {
     final dataSource = ProductRemoteDataSourceImpl(ApiClient(_httpClient));
     final repository = ProductRepositoryImpl(remoteDataSource: dataSource);
-    return ProductBloc(GetProductsUseCase(repository));
+    return ProductBloc(
+      GetProductsUseCase(repository),
+      favouriteLocalDataSource,
+    );
   }
 }

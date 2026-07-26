@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'features/products/presentation/screens/favourite_products_screen.dart';
 import 'features/products/presentation/screens/product_screen_list.dart';
 
 class MainNavigationScreen extends StatefulWidget {
@@ -18,10 +19,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: const [
-          ProductScreenList(),
-          Center(child: Text('Favourites will be available soon')),
-        ],
+        children: const [ProductScreenList(), FavouriteProductsScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         height: 64.h,

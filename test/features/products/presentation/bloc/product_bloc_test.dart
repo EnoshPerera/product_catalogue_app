@@ -1,3 +1,4 @@
+import 'package:flutter_catalogue_app/features/products/data/datasources/favourite_local_data_source.dart';
 import 'package:flutter_catalogue_app/features/products/domain/entities/product.dart';
 import 'package:flutter_catalogue_app/features/products/domain/repositories/product_repository.dart';
 import 'package:flutter_catalogue_app/features/products/domain/usecases/get_products_usecase.dart';
@@ -29,6 +30,7 @@ void main() {
     () async {
       final bloc = ProductBloc(
         GetProductsUseCase(_FakeProductRepository(products)),
+        _FakeFavouriteLocalDataSource(),
       );
       addTearDown(bloc.close);
 
@@ -48,6 +50,7 @@ void main() {
   test('toggles favourites through events', () async {
     final bloc = ProductBloc(
       GetProductsUseCase(_FakeProductRepository(products)),
+      _FakeFavouriteLocalDataSource(),
     );
     addTearDown(bloc.close);
 
@@ -57,6 +60,18 @@ void main() {
     );
     expect(favourite.favouriteIds, contains(1));
   });
+}
+
+class _FakeFavouriteLocalDataSource implements FavouriteLocalDataSource {
+  Set<int> ids = {};
+
+  @override
+  Set<int> getFavouriteIds() => ids;
+
+  @override
+  Future<void> saveFavouriteIds(Set<int> ids) async {
+    this.ids = Set<int>.of(ids);
+  }
 }
 
 class _FakeProductRepository implements ProductRepository {
