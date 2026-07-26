@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppTheme {
-  static const _seed = Color(0xFF6255E7);
+  static const _seed = Color(0xFF7A1F5C);
   static const _darkBackground = Color(0xFF101116);
 
   static ThemeData get light => _theme(
