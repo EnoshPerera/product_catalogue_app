@@ -10,6 +10,9 @@ class FavouriteProductsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Favourites')),
       body: BlocBuilder<ProductBloc, ProductState>(
@@ -82,7 +85,7 @@ class FavouriteProductsScreen extends StatelessWidget {
                     ),
                     icon: Icon(
                       Icons.favorite_rounded,
-                      color: Theme.of(context).colorScheme.error,
+                      color: colors.error,
                     ),
                   ),
                 ),
